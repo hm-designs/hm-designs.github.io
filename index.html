@@ -338,6 +338,24 @@
     .own-av { cursor: pointer; }
     .own-follow { cursor: pointer; }
     .own-cta .arrow-glyph { width: 1.2em; height: 1.2em; }
+    /* Tempo: two app windows and the app mark drift over a warm dark stage; the card mirrors Appleverse's layout. */
+    .own-tempo { --brand-rgb: 229,83,26; --brand-grad: linear-gradient(100deg, #ffa05a 0%, #ea7442 40%, #d4501a 100%); grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .own-tempo .own-media { order: 2; background: #070606; }
+    .own-tempo .own-media::before { background: radial-gradient(280px circle at 30% 28%, rgba(234,116,66,.42), transparent 70%), radial-gradient(320px circle at 82% 88%, rgba(229,83,26,.3), transparent 70%); opacity: .9; animation: avDrift 12s ease-in-out infinite alternate; }
+    .own-tempo:hover .own-media::before { opacity: 1; }
+    .own-tempo .own-art { width: 70%; aspect-ratio: 1300 / 748; animation-delay: -1.5s; }
+    @media (min-width: 761px) and (max-width: 1100px) { .own-tempo .own-art { width: 86%; } }
+    .own-art .l-win-back, .own-art .l-win-front, .own-art .l-logo { transition: transform .35s ease-out, translate .6s cubic-bezier(.2,.7,.2,1), rotate .6s cubic-bezier(.2,.7,.2,1); }
+    .own-art .l-win-back { --dx: 14px; --dy: 8px; translate: 16% -12%; scale: .82; rotate: 3deg; filter: brightness(.78) drop-shadow(0 18px 28px rgba(0,0,0,.5)); }
+    .own-art .l-win-front { --dx: -8px; --dy: -5px; translate: -6% 4%; rotate: -1.6deg; filter: drop-shadow(0 24px 34px rgba(0,0,0,.6)); }
+    .own-art .l-logo { inset: auto; left: -5%; bottom: -9%; width: 19%; height: auto; aspect-ratio: 1; --dx: 18px; --dy: 12px; rotate: -8deg; filter: drop-shadow(0 12px 22px rgba(0,0,0,.55)); animation: ownFloat 6s ease-in-out infinite; animation-delay: -2s; }
+    .own-tempo:hover .l-win-back { translate: 19% -14%; rotate: 4.5deg; }
+    .own-tempo:hover .l-win-front { translate: -7% 5%; rotate: -2.4deg; }
+    .own-tempo:hover .l-logo { rotate: -4deg; }
+    .l-logo .t-dot { transform-box: fill-box; transform-origin: center; animation: tempoTick 2.4s ease-in-out infinite; }
+    @keyframes tempoTick { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+    .own-soon { display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.25rem; font-size: .95rem; font-weight: 700; letter-spacing: -.02em; border: var(--line) solid rgba(var(--brand-rgb), .5); background: rgba(var(--brand-rgb), .1); border-radius: 999px; }
+    .soon-dot { width: 8px; height: 8px; border-radius: 50%; background: #EA7442; box-shadow: 0 0 6px rgba(234,116,66,.8); animation: pulse 2s ease-out infinite; flex: none; }
 
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: var(--r-sm); }
     @media (max-width: 760px) {
@@ -349,6 +367,7 @@
       .portfolio-grid { columns: 1; }
       .shop-grid { grid-template-columns: 1fr; }
       .own-card { grid-template-columns: 1fr; }
+      .own-tempo .own-media { order: 0; }
       .own-media { min-height: 0; aspect-ratio: 16 / 10; }
       .lightbox-overlay { padding: 1rem; } .lightbox-body { padding: 1.5rem; } .lightbox-title { font-size: 1.5rem; }
       .portfolio-card-title { font-size: 1.2rem; }
@@ -412,7 +431,7 @@
       .nav-links { flex-wrap: wrap; border-radius: 22px; }
       .nav-links a { flex: 1 1 22%; }
     }
-    @media (prefers-reduced-motion: reduce) { .glow i, .grain, .about-avail .dot, .hero-meta, .collage, .collage .track, .cart-glyph, .cart-wheel, .cart-item, .own-art, .l-leaf, .own-av .own-media::before { animation: none !important; } html { scroll-behavior: auto; } * { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .glow i, .grain, .about-avail .dot, .hero-meta, .collage, .collage .track, .cart-glyph, .cart-wheel, .cart-item, .own-art, .l-leaf, .own-av .own-media::before, .own-tempo .own-media::before, .l-logo, .l-logo .t-dot, .soon-dot { animation: none !important; } html { scroll-behavior: auto; } * { transition: none !important; } }
     </style>
 </head>
 <body>
@@ -640,7 +659,7 @@
 
     <section id="projects" data-spy="work">
       <div class="label" role="heading" aria-level="2"><span>Beyond Client Work</span></div>
-      <p class="section-desc">A project of my own, all about the world of Apple.</p>
+      <p class="section-desc">Two projects of my own: an Apple-focused design brand and a time tracking app for freelancers.</p>
       <div class="own-grid">
         <div class="own-card own-av">
           <div class="own-media" aria-hidden="true">
@@ -654,6 +673,20 @@
             <div class="own-actions">
               <a class="own-cta" href="#shop">Shop Appleverse<svg class="arrow-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></a>
               <a class="in-badge ig-badge in-lg own-follow" href="https://www.instagram.com/appleverse.designs/" target="_blank" rel="noopener" aria-label="Follow on Instagram (@appleverse.designs)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" class="in-tile"/><g class="ig-glyph"><rect x="5.4" y="5.4" width="13.2" height="13.2" rx="3.9"/><circle cx="12" cy="12" r="3.1"/></g><circle cx="16.2" cy="7.8" r="1" class="ig-dot"/></svg><span>Follow on Instagram</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="own-card own-tempo">
+          <div class="own-media" aria-hidden="true">
+            <div class="own-art"><img class="layer l-win-back" src="projects/tempo-invoices.webp" alt="" width="1300" height="748" loading="lazy" decoding="async" /><img class="layer l-win-front" src="projects/tempo-timer.webp" alt="" width="1300" height="748" loading="lazy" decoding="async" /><svg class="layer l-logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="23" fill="#F5F5F7"/><path d="M44.16 25.38A25 25 0 1 0 70.15 37.5" fill="none" stroke="#0B0B0C" stroke-width="10" stroke-linecap="round"/><circle class="t-dot" cx="48.5" cy="25" r="9.5" fill="#EA7442"/></svg></div>
+          </div>
+          <div class="own-body">
+            <div class="own-cat">App &middot; Built for freelancers</div>
+            <h3 class="own-title">Tempo</h3>
+            <p class="own-desc">A time tracker and invoicing app I built for freelancers. Track your hours, send quotes and invoices, and keep everything in sync across iPhone, iPad and Mac.</p>
+            <ul class="own-tags"><li>Time tracking</li><li>Invoices</li><li>iPhone &middot; iPad &middot; Mac</li></ul>
+            <div class="own-actions">
+              <span class="own-soon"><i class="soon-dot" aria-hidden="true"></i>Coming soon to the App Store</span>
             </div>
           </div>
         </div>
