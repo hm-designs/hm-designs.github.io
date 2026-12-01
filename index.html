@@ -865,7 +865,7 @@
         <p class="offer-lede">Need a new website or a fresh look for the one you have?</p>
         <p class="offer-desc" id="offerDesc">Whether it&rsquo;s for your business, organization, or passion project, I&rsquo;m offering 10% off any new web project started by December 31. Book a free 30-minute video call below. We&rsquo;ll talk through your goals and how we can build something new or improve what you already have.</p>
         <div class="offer-actions">
-          <a class="offer-cta" id="offerCta" href="#contact">Book my free consult<svg class="arrow-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+          <a class="offer-cta" id="offerCta" href="https://calendly.com/harrison-designs/30min" target="_blank" rel="noopener">Book my free consult<span class="sr-only"> (opens in a new tab)</span><svg class="arrow-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
           <button type="button" class="offer-later" id="offerLater">Maybe later</button>
         </div>
         <p class="offer-fine">Start by Dec 31 &middot; Free 30-minute video call</p>
@@ -1293,14 +1293,8 @@
       ov.addEventListener('click', (e) => { if (e.target === ov) close(true); });
       document.getElementById('offerClose').addEventListener('click', () => close(true));
       document.getElementById('offerLater').addEventListener('click', () => close(true));
-      document.getElementById('offerCta').addEventListener('click', (e) => {
-        e.preventDefault();
-        close(false);
-        const msg = document.getElementById('cfMessage');
-        if (msg && !msg.value.trim()) msg.value = "Hi Harrison, I'd like to book the free 30-minute consult and get 10% off a new website or redesign. A little about my project: ";
-        location.hash = '#contact';
-        setTimeout(() => { const n = document.getElementById('cfName'); if (n) n.focus({ preventScroll: true }); }, 900);
-      });
+      // The button is a normal link to the booking page (new tab); the pop-up just steps aside.
+      document.getElementById('offerCta').addEventListener('click', () => close(false));
       document.addEventListener('keydown', (e) => {
         if (!isOpen) return;
         if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
