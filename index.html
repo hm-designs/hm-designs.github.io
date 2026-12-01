@@ -433,6 +433,50 @@
       .nav-links a { flex: 1 1 22%; }
     }
     @media (prefers-reduced-motion: reduce) { .glow i, .grain, .about-avail .dot, .hero-meta, .collage, .collage .track, .cart-glyph, .cart-wheel, .cart-item, .own-art, .l-leaf, .own-av .own-media::before, .own-tempo .own-media::before, .l-logo, .l-logo .t-dot, .soon-dot { animation: none !important; } html { scroll-behavior: auto; } * { transition: none !important; } }
+    /* Year-end offer pop-up: appears once per visit after a short pause and retires itself after Dec 31. */
+    .offer-overlay { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s ease, visibility 0s linear .3s; }
+    .offer-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s ease, visibility 0s; }
+    .offer-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); width: min(860px, 100%); max-height: calc(100svh - 2.5rem); overflow: auto; background: var(--w); color: var(--b); border-radius: calc(var(--r) * 2.2); box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); transform: translateY(14px) scale(.97); transition: transform .4s cubic-bezier(.2,.7,.2,1); outline: none; }
+    .offer-overlay.open .offer-card { transform: none; }
+    .offer-copy { padding: clamp(1.6rem, 3.6vw, 2.75rem); display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .offer-kicker { display: inline-flex; align-items: center; gap: .55rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .offer-kicker i { width: 8px; height: 8px; border-radius: 50%; background: #a3e635; flex: none; }
+    .offer-title { margin-top: 1rem; display: flex; flex-direction: column; }
+    .offer-big { font-size: clamp(3.4rem, 11vw, 6.2rem); font-weight: 700; letter-spacing: -.065em; line-height: .9; }
+    .offer-sub { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; margin-top: .55rem; }
+    .offer-lede { margin-top: 1.4rem; font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; }
+    .offer-desc { margin-top: .5rem; font-size: .95rem; opacity: .75; max-width: 31em; }
+    .offer-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+    .offer-cta { display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.5rem; font-size: 1rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; color: var(--w); background: var(--b); border-radius: 999px; transition: gap .3s ease, transform .15s; }
+    .offer-cta:hover { gap: .85rem; }
+    .offer-cta:active { transform: scale(.97); }
+    .offer-cta .arrow-glyph { width: 1.2em; height: 1.2em; }
+    .offer-later { font: inherit; font-size: .9rem; color: var(--b); opacity: .6; background: none; border: 0; padding: .7rem .25rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .offer-later:hover { opacity: 1; }
+    .offer-cta:focus-visible, .offer-later:focus-visible, .offer-close:focus-visible { outline: 2px solid var(--b); outline-offset: 3px; }
+    .offer-fine { margin-top: .9rem; font-size: .78rem; letter-spacing: .02em; opacity: .6; }
+    .offer-media { position: relative; min-height: 100%; background: #fff; }
+    .offer-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; display: block; }
+    .offer-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; width: 44px; height: 44px; background: var(--b); border: 0; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .offer-close span { position: absolute; width: 16px; height: 1.5px; background: var(--w); }
+    .offer-close span:first-child { transform: rotate(45deg); } .offer-close span:last-child { transform: rotate(-45deg); }
+    @media (max-width: 640px) {
+      .offer-card { grid-template-columns: 1fr; }
+      .offer-media { display: none; }
+      .offer-copy { padding: 1.6rem 1.35rem 1.4rem; }
+      .offer-title { margin-top: 1.1rem; }
+      .offer-big { font-size: clamp(3.2rem, 17vw, 4.4rem); }
+      .offer-actions { align-self: stretch; flex-direction: column; align-items: stretch; text-align: center; gap: .25rem; }
+      .offer-cta { justify-content: center; }
+      .offer-close { top: .75rem; right: .75rem; }
+    }
+    @media (max-width: 640px) and (max-height: 640px) {
+      .offer-big { font-size: clamp(2.8rem, 15vw, 3.6rem); }
+      .offer-lede { margin-top: 1rem; font-size: 1rem; }
+      .offer-desc { font-size: .88rem; }
+      .offer-actions { margin-top: 1.1rem; }
+      .offer-fine { display: none; }
+    }
     </style>
 </head>
 <body>
@@ -809,6 +853,24 @@
         <p class="lightbox-desc" id="lightboxDesc"></p>
         <a href="#" class="lightbox-link" id="lightboxLink" target="_blank" rel="noopener">Visit Live Site</a>
       </div>
+    </div>
+  </div>
+
+  <div class="offer-overlay" id="offer" aria-hidden="true">
+    <div class="offer-card" role="dialog" aria-modal="true" aria-labelledby="offerTitle" aria-describedby="offerDesc" tabindex="-1">
+      <button type="button" class="offer-close" id="offerClose" aria-label="Close offer"><span></span><span></span></button>
+      <div class="offer-copy">
+        <p class="offer-kicker"><i aria-hidden="true"></i>Year-end offer</p>
+        <h2 class="offer-title" id="offerTitle"><span class="offer-big">10% off</span><span class="offer-sub">new websites + redesigns</span></h2>
+        <p class="offer-lede">Need a new website or a fresh look for the one you have?</p>
+        <p class="offer-desc" id="offerDesc">Whether it&rsquo;s for your business, organization, or passion project, I&rsquo;m offering 10% off any new web project started by December 31. Book a free 30-minute video call below. We&rsquo;ll talk through your goals and how we can build something new or improve what you already have.</p>
+        <div class="offer-actions">
+          <a class="offer-cta" id="offerCta" href="#contact">Book my free consult<svg class="arrow-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+          <button type="button" class="offer-later" id="offerLater">Maybe later</button>
+        </div>
+        <p class="offer-fine">Start by Dec 31 &middot; Free 30-minute video call</p>
+      </div>
+      <div class="offer-media" aria-hidden="true"><img src="projects/offer-mockup.webp" alt="" width="860" height="902" loading="lazy" decoding="async" /></div>
     </div>
   </div>
 
@@ -1199,6 +1261,58 @@
         if (el.matches('.skills li')) el.style.setProperty('--d', ([...el.parentElement.children].indexOf(el) * 0.06) + 's');
         seen.observe(el);
       });
+    })();
+
+    // Year-end offer pop-up: once per visit (per browser session), after a short pause, never over the
+    // lightbox or while someone is typing, and it retires itself after Dec 31 (Pacific).
+    (function () {
+      const ov = document.getElementById('offer');
+      if (!ov) return;
+      const KEY = 'hm-offer-2026', ENDS = Date.parse('2027-01-01T08:00:00Z');
+      const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+      const mark = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} };
+      if (Date.now() >= ENDS || seen()) return;
+      const card = ov.querySelector('.offer-card');
+      let back = null, isOpen = false;
+      const items = () => [...card.querySelectorAll('a[href], button')];
+
+      function open() {
+        isOpen = true; mark();
+        back = document.activeElement;
+        ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        card.focus({ preventScroll: true });
+      }
+      function close(restore) {
+        if (!isOpen) return;
+        isOpen = false;
+        ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (restore && back && back.focus) back.focus({ preventScroll: true });
+      }
+      ov.addEventListener('click', (e) => { if (e.target === ov) close(true); });
+      document.getElementById('offerClose').addEventListener('click', () => close(true));
+      document.getElementById('offerLater').addEventListener('click', () => close(true));
+      document.getElementById('offerCta').addEventListener('click', (e) => {
+        e.preventDefault();
+        close(false);
+        const msg = document.getElementById('cfMessage');
+        if (msg && !msg.value.trim()) msg.value = "Hi Harrison, I'd like to book the free 30-minute consult and get 10% off a new website or redesign. A little about my project: ";
+        location.hash = '#contact';
+        setTimeout(() => { const n = document.getElementById('cfName'); if (n) n.focus({ preventScroll: true }); }, 900);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!isOpen) return;
+        if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+        if (e.key !== 'Tab') return;
+        const f = items(), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+
+      const idle = () => !document.getElementById('lightbox').classList.contains('open') && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
+      const wait = (ms) => setTimeout(() => { if (seen() || isOpen) return; if (idle()) open(); else wait(4000); }, ms);
+      wait(6000);
     })();
   </script>
 </body>
